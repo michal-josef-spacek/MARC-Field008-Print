@@ -82,25 +82,25 @@ sub print {
 	my $material = $field008_obj->material;
 	if ($field008_obj->material_type eq 'book') {
 		push @ret, $self->_key('Illustrations').
-			$self->_print_multi($material, 'illustrations');
+			$self->_print_multi($material, 'illustrations', 'book');
 		push @ret, $self->_key('Target audience').
 			$self->_print($material, 'target_audience');
 		push @ret, $self->_key('Form of item').
-			$self->_print($material, 'form_of_item');
+			$self->_print($material, 'form_of_item', 'book');
 		push @ret, $self->_key('Nature of contents').
-			$self->_print_multi($material, 'nature_of_content');
+			$self->_print_multi($material, 'nature_of_content', 'book');
 		push @ret, $self->_key('Government publication').
 			$self->_print($material, 'government_publication');
 		push @ret, $self->_key('Conference publication'). 
-			$self->_print($material, 'conference_publication');
+			$self->_print($material, 'conference_publication', 'book');
 		push @ret, $self->_key('Festschrift').
-			$self->_print($material, 'festschrift');
+			$self->_print($material, 'festschrift', 'book');
 		push @ret, $self->_key('Index').
-			$self->_print($material, 'index');
+			$self->_print($material, 'index', 'book');
 		push @ret, $self->_key('Literary form').
-			$self->_print($material, 'literary_form');
+			$self->_print($material, 'literary_form', 'book');
 		push @ret, $self->_key('Biography').
-			$self->_print($material, 'biography');
+			$self->_print($material, 'biography', 'book');
 	} elsif ($field008_obj->material_type eq 'computer_file') {
 		use Data::Printer;
 		p $material;
@@ -153,14 +153,18 @@ sub _key {
 }
 
 sub _print {
-	my ($self, $field008_obj, $method_name) = @_;
+	my ($self, $obj, $method_name, $prefix) = @_;
 
-	my $ret_value = $field008_obj->$method_name;
+	my $ret_value = $obj->$method_name;
 	my $ret;
 	if ($self->{'mode_desc'}) {
 		my $ret_value_fixed = $ret_value;
 		$ret_value_fixed =~ s/\ /_/msg;
-		$ret = $self->{'_l'}->maketext($method_name.'.'.$ret_value_fixed);
+		my $lang_key = $method_name.'.'.$ret_value_fixed;
+		if (defined $prefix) {
+			$lang_key = $prefix.'.'.$lang_key;
+		}
+		$ret = $self->{'_l'}->maketext($lang_key);
 	} else {
 		$ret = $ret_value;
 	}
@@ -169,9 +173,9 @@ sub _print {
 }
 
 sub _print_multi {
-	my ($self, $field008_obj, $method_name) = @_;
+	my ($self, $obj, $method_name, $prefix) = @_;
 
-	my $ret_value = $field008_obj->$method_name;
+	my $ret_value = $obj->$method_name;
 	my @ret_values = split m//ms, $ret_value;
 	my @ret;
 	my $not_coded = 0;
@@ -189,7 +193,11 @@ sub _print_multi {
 		if ($self->{'mode_desc'}) {
 			my $ret_value_fixed = $process_ret_value;
 			$ret_value_fixed =~ s/\ /_/msg;
-			push @ret, $self->{'_l'}->maketext($method_name.'.'.$ret_value_fixed);
+			my $lang_key = $method_name.'.'.$ret_value_fixed;
+			if (defined $prefix) {
+				$lang_key = $prefix.'.'.$lang_key;
+			}
+			push @ret, $self->{'_l'}->maketext($lang_key);
 		} else {
 			push @ret, $process_ret_value;
 		}
