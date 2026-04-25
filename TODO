@@ -1,7 +1,8 @@
 TODO
 ====
 1. _print_multi() need to use _print(). Deduplicate code.
-2.
+2. Tests.
+3.
 
 Applied
 =======
