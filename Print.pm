@@ -88,11 +88,11 @@ sub print {
 		push @ret, $self->_key('Form of item').
 			$self->_print($material, 'form_of_item');
 		push @ret, $self->_key('Nature of contents').
-			$self->_print_multi($material, 'nature_of_content', 'book');
+			$self->_print_multi($material, 'nature_of_content');
 		push @ret, $self->_key('Government publication').
 			$self->_print($material, 'government_publication');
 		push @ret, $self->_key('Conference publication'). 
-			$self->_print($material, 'conference_publication', 'book');
+			$self->_print($material, 'conference_publication');
 		push @ret, $self->_key('Festschrift').
 			$self->_print($material, 'festschrift', 'book');
 		push @ret, $self->_key('Index').
@@ -111,35 +111,94 @@ sub print {
 		push @ret, $self->_key('Government publication').
 			$self->_print($material, 'government_publication');
 	} elsif ($field008_obj->material_type eq 'continuing_resource') {
-		use Data::Printer;
-		p $material;
-		# TODO
+		push @ret, $self->_key('Frequency').
+			$self->_print($material, 'frequency', 'continuing_resource');
+		push @ret, $self->_key('Regularity').
+			$self->_print($material, 'regularity', 'continuing_resource');
+		push @ret, $self->_key('Type of continuing resource').
+			$self->_print($material, 'type_of_continuing_resource',
+			'continuing_resource');
+		push @ret, $self->_key('Form of original item').
+			$self->_print($material, 'form_of_original_item',
+			'continuing_resource');
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item');
+		push @ret, $self->_key('Nature of entire work').
+			$self->_print($material, 'nature_of_entire_work',
+			'continuing_resource');
+		push @ret, $self->_key('Nature of contents').
+			$self->_print_multi($material, 'nature_of_content');
+		push @ret, $self->_key('Government publication').
+			$self->_print($material, 'government_publication');
+		push @ret, $self->_key('Conference publication').
+			$self->_print($material, 'conference_publication');
+		push @ret, $self->_key('Original alphabet or script of title').
+			$self->_print($material, 'original_alphabet_or_script_of_title',
+			'continuing_resource');
+		push @ret, $self->_key('Entry convention').
+			$self->_print($material, 'entry_convention',
+			'continuing_resource');
 	} elsif ($field008_obj->material_type eq 'map') {
 		push @ret, $self->_key('Relief').
 			$self->_print_multi($material, 'relief', 'map');
 		push @ret, $self->_key('Projection').
 			$self->_print($material, 'projection', 'map');
-		# TODO Type of cartographic material
+		push @ret, $self->_key('Type of cartographic material').
+			$self->_print($material, 'type_of_cartographic_material', 'map');
 		push @ret, $self->_key('Government publication').
 			$self->_print($material, 'government_publication');
 		push @ret, $self->_key('Form of item').
 			$self->_print($material, 'form_of_item');
 		push @ret, $self->_key('Index').
 			$self->_print($material, 'index');
-		# TODO Special format characteristics
+		push @ret, $self->_key('Special format characteristics').
+			$self->_print_multi($material, 'special_format_characteristics', 'map');
 	} elsif ($field008_obj->material_type eq 'mixed_material') {
-		use Data::Printer;
-		p $material;
-		# TODO
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item');
 	} elsif ($field008_obj->material_type eq 'music') {
-		use Data::Printer;
-		p $material;
-		# TODO
+		push @ret, $self->_key('Form of composition').
+			$self->_print($material, 'form_of_composition', 'music');
+		push @ret, $self->_key('Format of music').
+			$self->_print($material, 'format_of_music', 'music');
+		push @ret, $self->_key('Music parts').
+			$self->_print($material, 'music_parts', 'music');
+		push @ret, $self->_key('Target audience').
+			$self->_print($material, 'target_audience');
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item');
+		push @ret, $self->_key('Accompanying matter').
+			$self->_print_multi($material, 'accompanying_matter', 'music');
+		push @ret, $self->_key('Literary text for sound recordings').
+			$self->_print_multi($material, 'literary_text_for_sound_recordings',
+			'music');
+		push @ret, $self->_key('Transposition and arrangement').
+			$self->_print($material, 'transposition_and_arrangement',
+			'music');
+
 	# visual_material
 	} else {
-		use Data::Printer;
-		p $material;
-		# TODO
+		# XXX For time from 001 to 999 is language key 001.
+		my $lang_key;
+		if ($material->running_time_for_motion_pictures_and_videorecordings ne '000'
+			&& $material->running_time_for_motion_pictures_and_videorecordings =~ m/^\d+$/ms) {
+
+			$lang_key = '001';
+		}
+		# TODO Value.
+		push @ret, $self->_key('Running time for motion pictures and videorecordings').
+			$self->_print($material, 'running_time_for_motion_pictures_and_videorecordings',
+			'visual_material', $lang_key);
+		push @ret, $self->_key('Target audience').
+			$self->_print($material, 'target_audience');
+		push @ret, $self->_key('Government publication').
+			$self->_print($material, 'government_publication');
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item');
+		push @ret, $self->_key('Type of visual material').
+			$self->_print($material, 'type_of_visual_material', 'visual_material');
+		push @ret, $self->_key('Technique').
+			$self->_print($material, 'technique', 'visual_material');
 	}
 	# TODO Translate?
 	push @ret, $self->_key('Language').$field008_obj->language;
@@ -167,16 +226,18 @@ sub _key {
 }
 
 sub _print {
-	my ($self, $obj, $method_name, $prefix) = @_;
+	my ($self, $obj, $method_name, $prefix, $lang_key) = @_;
 
 	my $ret_value = $obj->$method_name;
 	my $ret;
 	if ($self->{'mode_desc'}) {
-		my $ret_value_fixed = $ret_value;
-		$ret_value_fixed =~ s/\ /_/msg;
-		my $lang_key = $method_name.'.'.$ret_value_fixed;
-		if (defined $prefix) {
-			$lang_key = $prefix.'.'.$lang_key;
+		if (! defined $lang_key) {
+			my $ret_value_fixed = $ret_value;
+			$ret_value_fixed =~ s/\ /_/msg;
+			$lang_key = $method_name.'.'.$ret_value_fixed;
+			if (defined $prefix) {
+				$lang_key = $prefix.'.'.$lang_key;
+			}
 		}
 		$ret = $self->{'_l'}->maketext($lang_key);
 	} else {
