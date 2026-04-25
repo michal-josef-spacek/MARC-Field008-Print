@@ -86,7 +86,7 @@ sub print {
 		push @ret, $self->_key('Target audience').
 			$self->_print($material, 'target_audience');
 		push @ret, $self->_key('Form of item').
-			$self->_print($material, 'form_of_item', 'book');
+			$self->_print($material, 'form_of_item');
 		push @ret, $self->_key('Nature of contents').
 			$self->_print_multi($material, 'nature_of_content', 'book');
 		push @ret, $self->_key('Government publication').
@@ -96,23 +96,37 @@ sub print {
 		push @ret, $self->_key('Festschrift').
 			$self->_print($material, 'festschrift', 'book');
 		push @ret, $self->_key('Index').
-			$self->_print($material, 'index', 'book');
+			$self->_print($material, 'index');
 		push @ret, $self->_key('Literary form').
 			$self->_print($material, 'literary_form', 'book');
 		push @ret, $self->_key('Biography').
 			$self->_print($material, 'biography', 'book');
 	} elsif ($field008_obj->material_type eq 'computer_file') {
-		use Data::Printer;
-		p $material;
-		# TODO
+		push @ret, $self->_key('Target audience').
+			$self->_print($material, 'target_audience');
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item', 'computer_file');
+		push @ret, $self->_key('Type of computer file').
+			$self->_print($material, 'type_of_computer_file', 'computer_file');
+		push @ret, $self->_key('Government publication').
+			$self->_print($material, 'government_publication');
 	} elsif ($field008_obj->material_type eq 'continuing_resource') {
 		use Data::Printer;
 		p $material;
 		# TODO
 	} elsif ($field008_obj->material_type eq 'map') {
-		use Data::Printer;
-		p $material;
-		# TODO
+		push @ret, $self->_key('Relief').
+			$self->_print_multi($material, 'relief', 'map');
+		push @ret, $self->_key('Projection').
+			$self->_print($material, 'projection', 'map');
+		# TODO Type of cartographic material
+		push @ret, $self->_key('Government publication').
+			$self->_print($material, 'government_publication');
+		push @ret, $self->_key('Form of item').
+			$self->_print($material, 'form_of_item');
+		push @ret, $self->_key('Index').
+			$self->_print($material, 'index');
+		# TODO Special format characteristics
 	} elsif ($field008_obj->material_type eq 'mixed_material') {
 		use Data::Printer;
 		p $material;
