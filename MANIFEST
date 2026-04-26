@@ -18,6 +18,7 @@ MANIFEST			This list of files
 META.yml
 Print.pm
 README
+SIGNATURE
 t/MARC-Field008-Print/01-use.t
 t/MARC-Field008-Print/02-version.t
 t/MARC-Field008-Print/03-new.t
