@@ -20,5 +20,6 @@ Print.pm
 README
 t/MARC-Field008-Print/01-use.t
 t/MARC-Field008-Print/02-version.t
+t/MARC-Field008-Print/03-new.t
 xt/MARC-Field008-Print/01-pod_coverage.t
 xt/MARC-Field008-Print/02-pod.t
