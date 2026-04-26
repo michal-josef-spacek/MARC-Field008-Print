@@ -11,7 +11,7 @@ use MARC::Field008::L10N 0;
 use Mo::utils 0.06 qw(check_bool);
 use Mo::utils::Language 0.05 qw(check_language_639_1);
 
-our $VERSION = 0.01;
+our $VERSION = 0.02;
 
 # Constructor.
 sub new {
@@ -573,6 +573,6 @@ the Czech Republic (DKRVO 2024–2028), Area 11: Linked Open Data.
 
 =head1 VERSION
 
-0.01
+0.02
 
 =cut
