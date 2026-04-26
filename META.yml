@@ -18,6 +18,7 @@ meta-spec:
 name: MARC-Field008-Print
 no_index:
   directory:
+    - examples
     - inc
     - t
     - xt
