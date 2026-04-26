@@ -2,7 +2,11 @@ TODO
 ====
 1. _print_multi() need to use _print(). Deduplicate code.
 2. Tests.
-3.
+3. Pretty print of 'Date entered on file'.
+4. Translate of 'Place of publication, production, or execution' value.
+5. Translate material type.
+6. Translate language.
+7.
 
 Applied
 =======
